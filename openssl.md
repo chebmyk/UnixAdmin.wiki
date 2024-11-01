@@ -7,8 +7,6 @@
 
 ```openssl req -new -key private_key.pem -out {domain_name}.csr  -config csr_request.config```
 
-[Config](https://github.com/chebmyk/UnixAdmin/blob/main/csr_request.config)
-
 ### **************** Generate certificate request  ***********************
 openssl req -new -sha256 -key private_key.pem -out domain.csr
 
