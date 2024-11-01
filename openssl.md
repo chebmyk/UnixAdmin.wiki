@@ -1,13 +1,13 @@
-*************** Generate private key ********************************
+### # *************** Generate private key ********************************
 
-openssl req -new -newkey rsa:4096 -x509 -sha256 -days 1825 -nodes -keyout private.key
+`openssl req -new -newkey rsa:4096 -x509 -sha256 -days 1825 -nodes -keyout private.key`
 
 
-**************** Generate certificate request based on config file ***********************
+### **************** Generate certificate request based on config file ***********************
 
-openssl req -new -key private_key.pem -out {domain_name}.csr  -config csr_request.config
+```openssl req -new -key private_key.pem -out {domain_name}.csr  -config csr_request.config```
 
-**************** Generate certificate request  ***********************
+### **************** Generate certificate request  ***********************
 openssl req -new -sha256 -key private_key.pem -out domain.csr
 
 openssl req -new -subj "/C=US/ST=DC/L=Washington/O=Company/OU=Department/CN=$(hostname)" -sha256 -key private_key.pem -out  "$(hostname).csr"
